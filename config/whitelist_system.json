@@ -1,0 +1,42 @@
+{
+  "description": "系统进程白名单：仅放行 Windows 及已知系统组件，不包含整盘 Program Files，防止他人将程序放到 D:\\Program Files 等目录直接运行。",
+  "path_prefixes": [
+    "C:\\Windows\\",
+    "C:\\ProgramData\\Microsoft\\Windows Defender\\",
+    "C:\\Windows\\SystemApps\\",
+    "C:\\Program Files\\Windows Defender\\",
+    "C:\\Program Files (x86)\\Windows Defender\\"
+  ],
+  "path_exact": [
+    "C:\\Windows\\System32\\svchost.exe",
+    "C:\\Windows\\System32\\taskhostw.exe",
+    "C:\\Windows\\System32\\RuntimeBroker.exe",
+    "C:\\Windows\\System32\\SearchIndexer.exe",
+    "C:\\Windows\\System32\\dwm.exe",
+    "C:\\Windows\\System32\\fontdrvhost.exe",
+    "C:\\Windows\\System32\\csrss.exe",
+    "C:\\Windows\\System32\\wininit.exe",
+    "C:\\Windows\\System32\\services.exe",
+    "C:\\Windows\\System32\\lsass.exe",
+    "C:\\Windows\\System32\\winlogon.exe",
+    "C:\\Windows\\System32\\conhost.exe",
+    "C:\\Windows\\System32\\sihost.exe",
+    "C:\\Windows\\System32\\ctfmon.exe",
+    "C:\\Windows\\System32\\SecurityHealthService.exe",
+    "C:\\Windows\\System32\\SecurityHealthSystray.exe",
+    "C:\\Windows\\System32\\audiodg.exe",
+    "C:\\Windows\\System32\\WUDFHost.exe",
+    "C:\\Windows\\System32\\smartscreen.exe",
+    "C:\\Windows\\SysWOW64\\svchost.exe",
+    "C:\\Windows\\SysWOW64\\RuntimeBroker.exe",
+    "C:\\Windows\\SysWOW64\\dllhost.exe",
+    "C:\\Windows\\SysWOW64\\conhost.exe",
+    "C:\\Windows\\SysWOW64\\backgroundTaskHost.exe",
+    "C:\\Windows\\SysWOW64\\ApplicationFrameHost.exe",
+    "C:\\Windows\\System32\\wbem\\WMIADAP.EXE",
+    "C:\\Windows\\System32\\SecurityHealth\\10.0.29510.1001-0\\SecurityHealthHost.exe"
+  ],
+  "process_names_only": [
+    "sppsvc.exe"
+  ]
+}

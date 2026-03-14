@@ -1,0 +1,13 @@
+{
+  "description": "用户进程白名单：仅放行您在此明确添加的路径或进程名。与系统白名单分开，系统白名单见 whitelist_system.json。",
+  "path_prefixes": [],
+  "path_exact": [],
+  "process_names_only": [],
+  "guard_password_md5": "c4ca4238a0b923820dcc509a6f75849b",
+  "block_delay_ms": 0,
+  "log_blocked": true,
+  "log_dir": "logs",
+  "log_file": "blocked.log",
+  "operation_log_max_days": 60,
+  "show_block_popup": true
+}

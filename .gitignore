@@ -1,0 +1,31 @@
+# 构建产物
+build/
+dist/
+*.spec.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+
+# 日志与运行时
+logs/
+blocked.log
+config/pending_choice.json
+
+# 环境与本地配置（如有）
+.env
+.venv/
+venv/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
