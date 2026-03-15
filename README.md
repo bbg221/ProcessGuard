@@ -22,10 +22,11 @@
 1. 本机先安装依赖并安装 PyInstaller：`pip install -r requirements.txt` 与 `pip install pyinstaller`
 2. 双击运行 **`build.bat`**（或在项目目录执行 `pyinstaller ProcessGuard.spec`）
 3. 打包完成后得到 **`dist\ProcessGuard`** 文件夹，内含：
-   - **ProcessGuardService.exe** — 用于安装/卸载/运行服务（以管理员运行一次即可安装）
+   - **ProcessGuardService.exe** — 以管理员身份**直接双击运行**即可安装为开机自启服务（会顺带注册弹窗助手开机启动），无需带参数
+   - **UninstallService.exe** — 以管理员身份**直接双击运行**即可卸载服务（会顺带取消弹窗助手开机启动），无需带参数
    - **ProcessGuard.exe** — 前台运行守护（测试用）
-   - **choice_dialog.exe**、**session_helper.exe**、**install_session_helper.exe**、**uninstall_session_helper.exe** — 弹窗与开机启动助手
-4. 将 **整个 `ProcessGuard` 文件夹**复制给他人；对方**以管理员身份**运行 **ProcessGuardService.exe**，按提示安装服务并重启即可。首次运行会在同目录下生成 **config** 与 **logs**，默认系统白名单与用户白名单已内置，无需再配。
+   - **choice_dialog.exe**、**session_helper.exe** — 拦截弹窗与登录后助手（安装服务时已自动加入开机启动，无需单独运行）
+4. 将 **整个 `ProcessGuard` 文件夹**复制给他人；对方**以管理员身份**运行 **ProcessGuardService.exe**（双击或右键“以管理员身份运行”），即可完成服务安装并注册弹窗助手，重启后生效。首次运行会在同目录下生成 **config** 与 **logs**，默认系统白名单与用户白名单已内置，无需再配。
 
 ## 安装与运行
 
@@ -57,7 +58,7 @@ python process_guard.py
 ### 4. 停止与卸载服务
 
 - 停止：`net stop ProcessGuard` 或先停止再运行 `uninstall_service.bat`。
-- 卸载：以管理员身份运行 `uninstall_service.bat`。
+- 卸载：以管理员身份运行 `uninstall_service.bat`；若使用打包后的 **dist\ProcessGuard** 目录，直接以管理员身份运行 **UninstallService.exe** 即可卸载。
 
 ### 5. 服务开机自动启动
 
@@ -66,6 +67,13 @@ python process_guard.py
 sc config ProcessGuard start= auto
 ```
 然后重启或执行 `net start ProcessGuard`。可通过 `check_service.bat` 查看服务是否在运行；运行日志见 `logs/guard.log`（有「守护已启动」即表示在监听，异常也会记入该文件）。
+
+**若安装后重启服务仍不运行**：安装时会在 **ProcessGuard 同目录**下生成 `config` 与 `logs`（与 exe 同级）。请先确认：
+- 安装后该目录下是否已有 `config` 文件夹（有则说明安装步骤已执行成功）。
+- 以管理员在 exe 所在目录执行 `net start ProcessGuard`，看命令行报错。
+- 查看同目录下 `logs\service_error.log` 是否有内容（服务启动异常时会写入）。
+- 在「事件查看器」→ Windows 日志 → 应用程序 / 系统 中查看与 **ProcessGuard** 或 **进程白名单守护** 相关的错误。
+- **ProcessGuard 文件夹请放在本地磁盘固定位置**，安装后不要移动或删除，否则重启后服务会因路径失效而无法启动。
 
 ### 6. 以服务运行时拦截弹窗
 
@@ -137,7 +145,7 @@ sc config ProcessGuard start= auto
 - `choice_dialog.py` — 拦截时弹出的四按钮选择框（本次放行 / 永久放行 / 本次禁止 / 禁止放行）。
 - `process_guard_service.py` — Windows 服务封装，供 `install_service.bat` 调用。
 - `session_helper.py` — 用户会话内弹窗助手：随用户登录启动，在用户桌面会话中检测到拦截请求后拉起 `choice_dialog.py`，使以服务运行时也能弹窗。
-- `install_session_helper.py` / `uninstall_session_helper.py` — 安装/卸载时由 bat 调用，用于把弹窗助手加入或移出「所有用户」开机启动。
+- `install_session_helper.py` / `uninstall_session_helper.py` — 安装/卸载服务时由 ProcessGuardService.exe / UninstallService.exe 自动调用，用于把弹窗助手加入或移出「所有用户」开机启动。
 - `config/whitelist_system.json` — 系统进程白名单（仅放行 Windows/系统组件，不放行整盘 Program Files）。
 - `config/whitelist.json` — 用户进程白名单与运行选项（你明确添加的路径 + 弹窗/日志等配置）。
 - `config/silent_block.json` — 静默禁止列表（选「禁止放行」时由程序添加；删除须人工编辑）。

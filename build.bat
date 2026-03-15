@@ -10,5 +10,5 @@ if errorlevel 1 (
 )
 echo.
 echo Build OK. See dist\ProcessGuard\
-echo Copy the whole folder to use; run ProcessGuardService.exe as admin to install service.
+echo Copy the whole folder to use; run ProcessGuardService.exe as admin (no args needed) to install service.
 pause
